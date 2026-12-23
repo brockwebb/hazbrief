@@ -1,0 +1,217 @@
+page	row	name	feature_type	row_class	font_class	key	stage1_image	definition
+Operations	1	Operations Background Symbol	Background	symbolKept	ersOperationsS1V2	!	../symbol_images/PNG_Operations_S1/Blank_Emergency_Operation_A_S1.png	
+Operations	2	Operations Frame Symbol	Frame	symbolKept	ersOperationsS1V2	#	../symbol_images/PNG_Operations_S1/Blank_Emergency_Operation_B_S1.png	
+Operations	3	Emergency Medical Operation	Theme	symbolKept	ersOperationsS1V2	A	../symbol_images/PNG_Operations_S1/E_Med_Emergency_Medical_Theme_S1.png	
+Operations	4	EMT Station Locations	Emergency MedicalFeature	symbolConsider	ersOperationsS1V2	B	../symbol_images/PNG_Operations_S1/E_Med_EMT_Station_Locations_S1.png	
+Operations	*5	Ambulance	Emergency MedicalFeature	symbolAdded	ersOperationsS1V2	C	../symbol_images_chng/PNG_Operations_S1/E_Med_Ambulance_S1_ch.png	
+Operations	6	Medical Evacuation Helicopter Station	Emergency MedicalFeature	symbolKept	ersOperationsS1V2	D	../symbol_images/PNG_Operations_S1/E_Med_Evacuation_Helicopter_Station_S1.png	
+Operations	7	Health Department Facility	Emergency MedicalFeature	symbolKept	ersOperationsS1V2	E	../symbol_images/PNG_Operations_S1/E_Med_Health_Department_Facility_S1.png	
+Operations	8	Hospital	Emergency MedicalFeature	symbolConsider	ersOperationsS1V2	F	../symbol_images/PNG_Operations_S1/E_Med_Hospital_S1.png	
+Operations	9	Hospital Ship	Emergency MedicalFeature	symbolKept	ersOperationsS1V2	G	../symbol_images/PNG_Operations_S1/E_Med_Hospital_Ship_S1.png	
+Operations	10	Medical Facilities Out Patient	Emergency MedicalFeature	symbolKept	ersOperationsS1V2	H	../symbol_images/PNG_Operations_S1/E_Med_Medical_Facilities_Out_Patient_S1.png	
+Operations	11	Morgue	Emergency MedicalFeature	symbolKept	ersOperationsS1V2	I	../symbol_images/PNG_Operations_S1/E_Med_Morgue_S1.png	
+Operations	12	Pharmacies	Emergency MedicalFeature	symbolKept	ersOperationsS1V2	J	../symbol_images/PNG_Operations_S1/E_Med_Pharmacies_S1.png	
+Operations	13	Triage	Emergency MedicalFeature	symbolKept	ersOperationsS1V2	K	../symbol_images/PNG_Operations_S1/E_Med_Triage_S1.png	
+Operations	14	Emergency Operation	Theme	symbolKept	ersOperationsS1V2	L	../symbol_images/PNG_Operations_S1/Emergency_Operations_Theme_S1.png	
+Operations	*15	Emergency Collection Evacuation Point	Emergency OperationFeature	symbolChanged	ersOperationsS1V2	M	../symbol_images_chng/PNG_Operations_S1/Emergency_Collection_Evacuation_Point_S1_ch.png	
+Operations	16	Emergency Incident Command Center	Emergency OperationFeature	symbolKept	ersOperationsS1V2	N	../symbol_images/PNG_Operations_S1/Emergency_Incident_Command_Center_S1.png	
+Operations	17	Emergency Operations Center	Emergency OperationFeature	symbolKept	ersOperationsS1V2	O	../symbol_images/PNG_Operations_S1/Emergency_Operations_Center_S1.png	
+Operations	*18	Emergency Public Information Center	Emergency OperationFeature	symbolChanged	ersOperationsS1V2	P	../symbol_images_chng/PNG_Operations_S1/Emergency_Public_Information_Center_S1_ch.png	
+Operations	19	Emergency Shelters	Emergency OperationFeature	symbolConsider	ersOperationsS1V2	Q	../symbol_images/PNG_Operations_S1/Emergency_Shelters_S1.png	
+Operations	20	Emergency Staging Areas	Emergency OperationFeature	symbolConsider	ersOperationsS1V2	R	../symbol_images/PNG_Operations_S1/Emergency_Staging_Areas_S1.png	
+Operations	21	Emergency Teams	Emergency OperationFeature	symbolConsider	ersOperationsS1V2	S	../symbol_images/PNG_Operations_S1/Emergency_Teams_S1.png	
+Operations	*22	Emergency Water Distribution Center	Emergency OperationFeature	symbolChanged	ersOperationsS1V2	T	../symbol_images_chng/PNG_Operations_S1/Emergency_Water_Distribution_Center_S1_ch.png	
+Operations	23	Emergency Food Distribution Centers	Emergency OperationFeature	symbolConsider	ersOperationsS1V2	U	../symbol_images/PNG_Operations_S1/Emgergency_Food_Distribution_Centers_S1.png	
+Operations	24	Fire Suppression Operation	Theme	symbolConsider	ersOperationsS1V2	V	../symbol_images/PNG_Operations_S1/Fire_Suppression_Theme_S1.png	
+Operations	25	Fire Hydrant	Fire SuppressionFeature	symbolKept	ersOperationsS1V2	W	../symbol_images/PNG_Operations_S1/Fire_Hydrant_S1.png	
+Operations	26	Other Water Supply Location	Fire SuppressionFeature	symbolKept	ersOperationsS1V2	X	../symbol_images/PNG_Operations_S1/Fire_Other_Water_Supply_Location_S1.png	
+Operations	27	Fire Station	Fire SuppressionFeature	symbolConsider	ersOperationsS1V2	Y	../symbol_images/PNG_Operations_S1/Fire_Station_S1.png	
+Operations	28	Law Enforcement Operation	Theme	symbolKept	ersOperationsS1V2	Z	../symbol_images/PNG_Operations_S1/Law_Enforcement_Theme_S1.png	
+Operations	29	ATF	Law EnforcementFeature	symbolKept	ersOperationsS1V2	a	../symbol_images/PNG_Operations_S1/Law_ATF_S1.png	
+Operations	30	Border Patrol	Law EnforcementFeature	symbolConsider	ersOperationsS1V2	b	../symbol_images/PNG_Operations_S1/Law_Border_Patrol_S1.png	
+Operations	31	Customs Service	Law EnforcementFeature	symbolConsider	ersOperationsS1V2	c	../symbol_images/PNG_Operations_S1/Law_Customs_Service_S1.png	
+Operations	32	DEA	Law EnforcementFeature	symbolKept	ersOperationsS1V2	d	../symbol_images/PNG_Operations_S1/Law_DEA_S1.png	
+Operations	33	DOJ	Law EnforcementFeature	symbolKept	ersOperationsS1V2	e	../symbol_images/PNG_Operations_S1/Law_DOJ_S1.png	
+Operations	34	FBI	Law EnforcementFeature	symbolKept	ersOperationsS1V2	f	../symbol_images/PNG_Operations_S1/Law_FBI_S1.png	
+Operations	35	Police	Law EnforcementFeature	symbolKept	ersOperationsS1V2	g	../symbol_images/PNG_Operations_S1/Law_Police_S1.png	
+Operations	36	Prison	Law EnforcementFeature	symbolKept	ersOperationsS1V2	h	../symbol_images/PNG_Operations_S1/Law_Prison_S1.png	
+Operations	37	Secret Service	Law EnforcementFeature	symbolConsider	ersOperationsS1V2	i	../symbol_images/PNG_Operations_S1/Law_Secret_Service_S1.png	
+Operations	38	TSA	Law EnforcementFeature	symbolKept	ersOperationsS1V2	j	../symbol_images/PNG_Operations_S1/Law_TSA_S1.png	
+Operations	39	US Coast Guard	Law EnforcementFeature	symbolConsider	ersOperationsS1V2	k	../symbol_images/PNG_Operations_S1/Law_US_Coast_Guard_S1.png	
+Operations	40	US Marshals Service	Law EnforcementFeature	symbolConsider	ersOperationsS1V2	l	../symbol_images/PNG_Operations_S1/Law_US_Marshall_S1.png	
+Operations	41	Sensor Operation	Theme	symbolKept	ersOperationsS1V2	m	../symbol_images/PNG_Operations_S1/Sensors_Theme_S1.png	
+Operations	42	Biological Sensor	Sensor OperationFeature	symbolKept	ersOperationsS1V2	n	../symbol_images/PNG_Operations_S1/Sensor_Biological_S1.png	
+Operations	43	Chemical Sensor	Sensor OperationFeature	symbolKept	ersOperationsS1V2	o	../symbol_images/PNG_Operations_S1/Sensor_Chemical_S1.png	
+Operations	44	Intrusion Sensor	Sensor OperationFeature	symbolKept	ersOperationsS1V2	p	../symbol_images/PNG_Operations_S1/Sensor_Intrusion_S1.png	
+Operations	45	Nuclear Sensor	Sensor OperationFeature	symbolKept	ersOperationsS1V2	q	../symbol_images/PNG_Operations_S1/Sensor_Nuclear_S1.png	
+Operations	46	Radiological Sensor	Sensor OperationFeature	symbolSmoothed	ersOperationsS1V2	r	../symbol_images_chng/PNG_Operations_S1/Sensor_Radiological_S1_ch.png	
+Incidents	1	Incidents Background Symbol	Background	symbolKept	ersIncidentsS1V2	!	../symbol_images/PNG_Incidents/Blank_Incident_A.png	
+Incidents	2	Incidents Frame Symbol	Frame	symbolKept	ersIncidentsS1V2	#	../symbol_images/PNG_Incidents/Blank_Incident_B.png	
+Incidents	*3	Civil Disturbance Incident	Theme	symbolChanged	ersIncidentsS1V2	A	../symbol_images_chng/PNG_Incidents/Civil_Disturbance_Theme_ch.png	
+Incidents	*4	Civil Demonstrations	Civil DisturbanceFeature	symbolChanged	ersIncidentsS1V2	B	../symbol_images_chng/PNG_Incidents/Civil_Demonstrations_ch.png	
+Incidents	*5	Civil Displaced Population	Civil DisturbanceFeature	symbolChanged	ersIncidentsS1V2	C	../symbol_images_chng/PNG_Incidents/Civil_Displaced_Population_ch.png	
+Incidents	*6	Civil Rioting	Civil DisturbanceFeature	symbolChanged	ersIncidentsS1V2	D	../symbol_images_chng/PNG_Incidents/Civil_Rioting_ch.png	
+Incidents	7	Criminal Activity Incident	Theme	symbolSmoothed	ersIncidentsS1V2	E	../symbol_images_chng/PNG_Incidents/Criminal_Activity_Theme_ch.png	
+Incidents	*8	Bomb Threat	Criminal ActivityFeature	symbolChanged	ersIncidentsS1V2	F	../symbol_images_chng/PNG_Incidents/Crime_Bomb_Threat_ch.png	
+Incidents	*9	Bomb	Criminal ActivityFeature	symbolChanged	ersIncidentsS1V2	G	../symbol_images_chng/PNG_Incidents/Crime_Bomb_ch.png	
+Incidents	*10	Bomb Explosion	Criminal ActivityFeature	symbolChanged	ersIncidentsS1V2	H	../symbol_images_chng/PNG_Incidents/Crime_Bomb_Explosion_ch.png	
+Incidents	11	Looting	Criminal ActivityFeature	symbolConsider	ersIncidentsS1V2	I	../symbol_images/PNG_Incidents/Crime_Looting.png	
+Incidents	12	Poisoning	Criminal ActivityFeature	symbolKept	ersIncidentsS1V2	J	../symbol_images/PNG_Incidents/Crime_Poisoning.png	
+Incidents	13	Shooting	Criminal ActivityFeature	symbolKept	ersIncidentsS1V2	K	../symbol_images/PNG_Incidents/Crime_Shooting.png	
+Incidents	14	Fire Incident	Theme	symbolKept	ersIncidentsS1V2	L	../symbol_images/PNG_Incidents/Fire_Theme.png	
+Incidents	15	Hot Spot	Fire IncidentFeature	symbolKept	ersIncidentsS1V2	M	../symbol_images/PNG_Incidents/Fire_Hotspot.png	
+Incidents	*16	Non-Residential Fire	Fire IncidentFeature	symbolAdded	ersIncidentsS1V2	N	../symbol_images_chng/PNG_Incidents/Fire_Non_Residential_ch.png	
+Incidents	*17	Origin	Fire IncidentFeature	symbolChanged	ersIncidentsS1V2	O	../symbol_images_chng/PNG_Incidents/Fire_Origin_ch.png	
+Incidents	18	Residential Fire	Fire IncidentFeature	symbolSmoothed	ersIncidentsS1V2	P	../symbol_images_chng/PNG_Incidents/Fire_Residential_ch.png	
+Incidents	19	School Fire	Fire IncidentFeature	symbolSmoothed	ersIncidentsS1V2	Q	../symbol_images_chng/PNG_Incidents/Fire_School_ch.png	
+Incidents	20	Smoke	Fire IncidentFeature	symbolSmoothed	ersIncidentsS1V2	R	../symbol_images_chng/PNG_Incidents/Fire_Smoke_ch.png	
+Incidents	21	Special Needs Fire	Fire IncidentFeature	symbolRemoved	ersIncidentsS1V2	S	../symbol_images/PNG_Incidents/Fire_Special_Needs.png	
+Incidents	*22	Wild Fire	Fire IncidentFeature	symbolAdded	ersIncidentsS1V2	T	../symbol_images_chng/PNG_Incidents/Fire_Wild_ch.png	
+Incidents	23	Hazardous Material Incident	Theme	symbolKept	ersIncidentsS1V2	U	../symbol_images/PNG_Incidents/Hazmat_Hazardous_Theme.png	
+Incidents	24	Chemical Agents	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	V	../symbol_images/PNG_Incidents/Hazmat_Chemical_Agents.png	
+Incidents	25	Corrosive Material	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	W	../symbol_images/PNG_Incidents/Hazmat_Corrosive_Material.png	
+Incidents	26	Hazardous When Wet	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	X	../symbol_images/PNG_Incidents/Hazmat_Dangerous_When_Wet.png	
+Incidents	27	Explosive	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	Y	../symbol_images/PNG_Incidents/Hazmat_Explosive.png	
+Incidents	28	Flammable Gas	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	Z	../symbol_images/PNG_Incidents/Hazmat_Flammable_Gas.png	
+Incidents	29	Flammable Liquid	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	a	../symbol_images/PNG_Incidents/Hazmat_Flammable_Liquid.png	
+Incidents	30	Flammable Solid	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	b	../symbol_images/PNG_Incidents/Hazmat_Flammable_Solid.png	
+Incidents	31	Non-Flammable Gas	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	c	../symbol_images/PNG_Incidents/Hazmat_Non-Flammable_Gas.png	
+Incidents	32	Organic Peroxides	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	d	../symbol_images/PNG_Incidents/Hazmat_Organic_Peroxides.png	
+Incidents	33	Oxidizers	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	e	../symbol_images/PNG_Incidents/Hazmat_Oxidizers.png	
+Incidents	34	Radioactive Material	Hazardous IncidentFeature	symbolSmoothed	ersIncidentsS1V2	f	../symbol_images_chng/PNG_Incidents/Hazmat_Radioactive_Material_ch.png	
+Incidents	35	Spontaneously Combustible	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	g	../symbol_images/PNG_Incidents/Hazmat_Spontaneously_Combustible.png	
+Incidents	36	Toxic Gas	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	h	../symbol_images/PNG_Incidents/Hazmat_Toxic_Gas.png	
+Incidents	37	Toxic and Infectious	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	i	../symbol_images/PNG_Incidents/Hazmat_Toxic_and_Infectious.png	
+Incidents	38	Unexploded Ordnance	Hazardous IncidentFeature	symbolKept	ersIncidentsS1V2	j	../symbol_images/PNG_Incidents/Hazmat_Unexploded_Ordnance.png	
+Incidents	39	Air Incident	Theme	symbolKept	ersIncidentsS1V2	k	../symbol_images/PNG_Incidents/Transport_Air_Theme.png	
+Incidents	40	Air Accident	Air IncidentFeature	symbolRemoved	ersIncidentsS1V2	l	../symbol_images/PNG_Incidents/Transport_Air_Accident.png	
+Incidents	41	Air Hijacking	Air IncidentFeature	symbolRemoved	ersIncidentsS1V2	m	../symbol_images/PNG_Incidents/Transport_Air_Hijacking.png	
+Incidents	42	Marine Incident	Theme	symbolKept	ersIncidentsS1V2	n	../symbol_images/PNG_Incidents/Transport_Marine_Theme.png	
+Incidents	43	Marine Accident	Marine IncidentFeature	symbolRemoved	ersIncidentsS1V2	o	../symbol_images/PNG_Incidents/Transport_Marine_Accident.png	
+Incidents	44	Marine Hijacking	Marine IncidentFeature	symbolRemoved	ersIncidentsS1V2	p	../symbol_images/PNG_Incidents/Transport_Marine_Hijacking.png	
+Incidents	45	Rail Incident	Theme	symbolKept	ersIncidentsS1V2	q	../symbol_images/PNG_Incidents/Transport_Rail_Theme.png	
+Incidents	46	Rail Accident	Rail IncidentFeature	symbolRemoved	ersIncidentsS1V2	r	../symbol_images/PNG_Incidents/Transport_Rail_Accident.png	
+Incidents	47	Rail Hijacking	Rail IncidentFeature	symbolRemoved	ersIncidentsS1V2	s	../symbol_images/PNG_Incidents/Transport_Rail_Hijacking.png	
+Incidents	48	Vehicle Incident	Theme	symbolKept	ersIncidentsS1V2	t	../symbol_images/PNG_Incidents/Transport_Vehicle_Theme.png	
+Incidents	49	Vehicle Accident	Vehicle IncidentFeature	symbolRemoved	ersIncidentsS1V2	u	../symbol_images/PNG_Incidents/Transport_Vehicle_Accident.png	
+Incidents	50	Vehicle Hijacking	Vehicle IncidentFeature	symbolRemoved	ersIncidentsS1V2	v	../symbol_images/PNG_Incidents/Transport_Vehicle_Hijacking.png	
+Infrastructures	1	Infrastructures Background Symbol	Background	symbolKept	ersInfrastructuresS1V2	!	../symbol_images/PNG_Infrastructures_S1/Blank_Infrastructure_A_S1.png	
+Infrastructures	2	Infrastructures Frame Symbol	Frame	symbolKept	ersInfrastructuresS1V2	#	../symbol_images/PNG_Infrastructures_S1/Blank_Infrastructure_B_S1.png	
+Infrastructures	3	Agriculture and Food Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	$	../symbol_images/PNG_Infrastructures_S1/Agriculture_and_Food_Theme_S1.png	
+Infrastructures	4	Agricultural Laboratories	Agriculture and FoodFeature	symbolConsider	ersInfrastructuresS1V2	%	../symbol_images/PNG_Infrastructures_S1/Agri_Agricultural_Laboratories_S1.png	
+Infrastructures	5	Animal Feedlots	Agriculture and FoodFeature	symbolKept	ersInfrastructuresS1V2	&	../symbol_images/PNG_Infrastructures_S1/Agri_Animal_Feedlots_S1.png	
+Infrastructures	6	Commercial Food Distribution Center	Agriculture and FoodFeature	symbolConsider	ersInfrastructuresS1V2	(	../symbol_images/PNG_Infrastructures_S1/Agri_Commercial_Food_Distribution_Center_S1.png	
+Infrastructures	7	Farms Ranches	Agriculture and FoodFeature	symbolKept	ersInfrastructuresS1V2	)	../symbol_images/PNG_Infrastructures_S1/Agri_Farms_Ranches_S1.png	
+Infrastructures	8	Food Production Center	Agriculture and FoodFeature	symbolConsider	ersInfrastructuresS1V2	*	../symbol_images/PNG_Infrastructures_S1/Agri_Food_Production_Center_S1.png	
+Infrastructures	9	Food Retail	Agriculture and FoodFeature	symbolKept	ersInfrastructuresS1V2	+	../symbol_images/PNG_Infrastructures_S1/Agri_Food_Retail_S1.png	
+Infrastructures	10	Grain Storage	Agriculture and FoodFeature	symbolConsider	ersInfrastructuresS1V2	,	../symbol_images/PNG_Infrastructures_S1/Agri_Grain_Storage_S1.png	
+Infrastructures	11	Banking Finance and Insurance Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	-	../symbol_images/PNG_Infrastructures_S1/Banking_Finance_Insurance_Theme_S1.png	
+Infrastructures	12	ATMs	Banking Finance and InsuranceFeature	symbolConsider	ersInfrastructuresS1V2	.	../symbol_images/PNG_Infrastructures_S1/Bank_ATMs_S1.png	
+Infrastructures	13	Banks	Banking Finance and InsuranceFeature	symbolConsider	ersInfrastructuresS1V2	/	../symbol_images/PNG_Infrastructures_S1/Bank_Banks_S1.png	
+Infrastructures	14	Bullion Storage	Banking Finance and InsuranceFeature	symbolConsider	ersInfrastructuresS1V2	0	../symbol_images/PNG_Infrastructures_S1/Bank_Bullion_Storage_S1.png	
+Infrastructures	15	Federal Reserve Banks	Banking Finance and InsuranceFeature	symbolKept	ersInfrastructuresS1V2	1	../symbol_images/PNG_Infrastructures_S1/Bank_Federal_Reserve_Banks_S1.png	
+Infrastructures	16	Financial Exchanges	Banking Finance and InsuranceFeature	symbolRemoved	ersInfrastructuresS1V2	2	../symbol_images/PNG_Infrastructures_S1/Bank_Financial_Exchanges_S1.png	
+Infrastructures	17	Financial Services Other	Banking Finance and InsuranceFeature	symbolKept	ersInfrastructuresS1V2	3	../symbol_images/PNG_Infrastructures_S1/Bank_Financial_Services_Other_S1.png	
+Infrastructures	18	Commercial Infrastructure	Theme	symbolConsider	ersInfrastructuresS1V2	4	../symbol_images/PNG_Infrastructures_S1/Commercial_Infrastructure_Theme_S1.png	
+Infrastructures	19	Chemical Plant	Commercial InfrastructureFeature	symbolKept	ersInfrastructuresS1V2	5	../symbol_images/PNG_Infrastructures_S1/Commercial_Chemical_Plant_S1.png	
+Infrastructures	20	Firearm Manufacturers	Commercial InfrastructureFeature	symbolKept	ersInfrastructuresS1V2	6	../symbol_images/PNG_Infrastructures_S1/Commercial_Firearm_Manufacturers_S1.png	
+Infrastructures	21	Firearm Retailers	Commercial InfrastructureFeature	symbolConsider	ersInfrastructuresS1V2	7	../symbol_images/PNG_Infrastructures_S1/Commercial_Firearm_Retailers_S1.png	
+Infrastructures	22	Hazardous Material Production	Commercial InfrastructureFeature	symbolKept	ersInfrastructuresS1V2	8	../symbol_images/PNG_Infrastructures_S1/Commercial_Hazardous_Material_Production_S1.png	
+Infrastructures	23	Hazardous Material Storage	Commercial InfrastructureFeature	symbolConsider	ersInfrastructuresS1V2	9	../symbol_images/PNG_Infrastructures_S1/Commercial_Hazardous_Material_Storage_S1.png	
+Infrastructures	24	Industrial Site	Commercial InfrastructureFeature	symbolKept	ersInfrastructuresS1V2	:	../symbol_images/PNG_Infrastructures_S1/Commercial_Industrial_Site_S1.png	
+Infrastructures	25	Landfill	Commercial InfrastructureFeature	symbolConsider	ersInfrastructuresS1V2	;	../symbol_images/PNG_Infrastructures_S1/Commercial_Landfill_S1.png	
+Infrastructures	26	Pharmaceutical Manufacturer	Commercial InfrastructureFeature	symbolKept	ersInfrastructuresS1V2	=	../symbol_images/PNG_Infrastructures_S1/Commercial_Pharmaceutical_Manufacturer_S1.png	
+Infrastructures	27	Superfund Sites NPL	Commercial InfrastructureFeature	symbolConsider	ersInfrastructuresS1V2	?	../symbol_images/PNG_Infrastructures_S1/Commercial_Superfund_Sites_NPL_S1.png	
+Infrastructures	28	Toxic Release Inventory	Commercial InfrastructureFeature	symbolKept	ersInfrastructuresS1V2	@	../symbol_images/PNG_Infrastructures_S1/Commercial_Toxic_Release_Inventory_S1.png	
+Infrastructures	29	Educational Facilities Infrastructure	Theme	symbolConsider	ersInfrastructuresS1V2	A	../symbol_images/PNG_Infrastructures_S1/Educational_Facilities_Theme_S1.png	
+Infrastructures	30	College University	Educational FacilitiesFeature	symbolKept	ersInfrastructuresS1V2	B	../symbol_images/PNG_Infrastructures_S1/Edu_College_University_S1.png	
+Infrastructures	31	Schools	Educational FacilitiesFeature	symbolKept	ersInfrastructuresS1V2	C	../symbol_images/PNG_Infrastructures_S1/Edu_Schools_S1.png	
+Infrastructures	32	Energy Facilities Infrastructure	Theme	symbolConsider	ersInfrastructuresS1V2	D	../symbol_images/PNG_Infrastructures_S1/Energy_Facilities_Theme_S1.png	
+Infrastructures	33	Generation Stations	Energy FacilitiesFeature	symbolKept	ersInfrastructuresS1V2	E	../symbol_images/PNG_Infrastructures_S1/Energy_Generation_Stations_S1.png	
+Infrastructures	34	Natural Gas Facilities	Energy FacilitiesFeature	symbolKept	ersInfrastructuresS1V2	F	../symbol_images/PNG_Infrastructures_S1/Energy_Natural_Gas_Facilities_S1.png	
+Infrastructures	35	Nuclear Facilities	Energy FacilitiesFeature	symbolKept	ersInfrastructuresS1V2	G	../symbol_images/PNG_Infrastructures_S1/Energy_Nuclear_Facilities_S1.png	
+Infrastructures	36	Petroleum Facilities	Energy FacilitiesFeature	symbolConsider	ersInfrastructuresS1V2	H	../symbol_images/PNG_Infrastructures_S1/Energy_Petroleum_Facilities_S1.png	
+Infrastructures	37	Propane Facilities	Energy FacilitiesFeature	symbolConsider	ersInfrastructuresS1V2	I	../symbol_images/PNG_Infrastructures_S1/Energy_Propane_Facilities_S1.png	
+Infrastructures	38	Government Site Infrastructure	Theme	symbolConsider	ersInfrastructuresS1V2	J	../symbol_images/PNG_Infrastructures_S1/Government_Sites_Theme_S1.png	
+Infrastructures	39	Military Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	K	../symbol_images/PNG_Infrastructures_S1/Military_Infrastructure_Theme_S1.png	
+Infrastructures	40	Military Armory	MilitaryFeature	symbolKept	ersInfrastructuresS1V2	L	../symbol_images/PNG_Infrastructures_S1/Military_Armory_S1.png	
+Infrastructures	41	Military Base	MilitaryFeature	symbolKept	ersInfrastructuresS1V2	M	../symbol_images/PNG_Infrastructures_S1/Military_Base_S1.png	
+Infrastructures	42	Postal Service Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	N	../symbol_images/PNG_Infrastructures_S1/Postal_Service_Theme_S1.png	
+Infrastructures	43	Postal Distribution Center	PostalFeature	symbolKept	ersInfrastructuresS1V2	O	../symbol_images/PNG_Infrastructures_S1/Postal_Distribution_Center_S1.png	
+Infrastructures	44	Post Office	PostalFeature	symbolKept	ersInfrastructuresS1V2	P	../symbol_images/PNG_Infrastructures_S1/Postal_Post_Office_S1.png	
+Infrastructures	45	Public Venues Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	Q	../symbol_images/PNG_Infrastructures_S1/Public_Venues_Theme_S1.png	
+Infrastructures	46	Enclosed Facility	Public VenuesFeature	symbolKept	ersInfrastructuresS1V2	S	../symbol_images/PNG_Infrastructures_S1/Public_Venue_Enclosed_Facility_S1.png	
+Infrastructures	47	Open Facility	Public VenuesFeature	symbolKept	ersInfrastructuresS1V2	U	../symbol_images/PNG_Infrastructures_S1/Public_Venue_Open_Facility_S1.png	
+Infrastructures	48	Recreational Area	Public VenuesFeature	symbolKept	ersInfrastructuresS1V2	V	../symbol_images/PNG_Infrastructures_S1/Public_Venue_Recreational_Area_S1.png	
+Infrastructures	49	Religious Institution	Public VenuesFeature	symbolConsider	ersInfrastructuresS1V2	W	../symbol_images/PNG_Infrastructures_S1/Public_Venue_Religious_Institution_S1.png	
+Infrastructures	50	Special Needs Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	Z	../symbol_images/PNG_Infrastructures_S1/Special_Needs_Theme_S1.png	
+Infrastructures	51	Adult Day Care	Special NeedsFeature	symbolConsider	ersInfrastructuresS1V2	[	../symbol_images/PNG_Infrastructures_S1/Special_Needs_Adult_Day_Care_S1.png	
+Infrastructures	52	Child Day Care	Special NeedsFeature	symbolKept	ersInfrastructuresS1V2	]	../symbol_images/PNG_Infrastructures_S1/Special_Needs_Child_Day_Care_S1.png	
+Infrastructures	53	Elder Care	Special NeedsFeature	symbolConsider	ersInfrastructuresS1V2	^	../symbol_images/PNG_Infrastructures_S1/Special_Needs_Elder_Care_S1.png	
+Infrastructures	54	Telecommunications Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	`	../symbol_images/PNG_Infrastructures_S1/Telecommunications_Theme_S1.png	
+Infrastructures	55	Telecommunications Facility	TelecommunicationsFeature	symbolKept	ersInfrastructuresS1V2	a	../symbol_images/PNG_Infrastructures_S1/Telecommunications_Facility_S1.png	
+Infrastructures	56	Telecommunications Tower	TelecommunicationsFeature	symbolKept	ersInfrastructuresS1V2	b	../symbol_images/PNG_Infrastructures_S1/Telecommunications_Tower_S1.png	
+Infrastructures	57	Transportation Infrastructure	Theme	symbolConsider	ersInfrastructuresS1V2	c	../symbol_images/PNG_Infrastructures_S1/Transportation_Infrastructure_Theme_S1.png	
+Infrastructures	58	Air Traffic Control Facility	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	d	../symbol_images/PNG_Infrastructures_S1/Trans_Air_Traffic_Control_Facility_S1.png	
+Infrastructures	59	Airport	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	e	../symbol_images/PNG_Infrastructures_S1/Trans_Airport_S1.png	
+Infrastructures	60	Bridge	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	f	../symbol_images/PNG_Infrastructures_S1/Trans_Bridge_S1.png	
+Infrastructures	61	Bus Station	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	g	../symbol_images/PNG_Infrastructures_S1/Trans_Bus_Station_S1.png	
+Infrastructures	62	Ferry Terminal	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	h	../symbol_images/PNG_Infrastructures_S1/Trans_Ferry_Terminal_S1.png	
+Infrastructures	63	Helicopter Landing Site	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	i	../symbol_images/PNG_Infrastructures_S1/Trans_Helicopter_Landing_Site_S1.png	
+Infrastructures	64	Lock	TransportationFeature	symbolKept	ersInfrastructuresS1V2	j	../symbol_images/PNG_Infrastructures_S1/Trans_Lock_S1.png	
+Infrastructures	65	Maintenance Facility	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	k	../symbol_images/PNG_Infrastructures_S1/Trans_Maintenance_Facility_S1.png	
+Infrastructures	66	Port	TransportationFeature	symbolKept	ersInfrastructuresS1V2	l	../symbol_images/PNG_Infrastructures_S1/Trans_Port_S1.png	
+Infrastructures	67	Rail Station	TransportationFeature	symbolKept	ersInfrastructuresS1V2	m	../symbol_images/PNG_Infrastructures_S1/Trans_Rail_Station_S1.png	
+Infrastructures	68	Rest Stop	TransportationFeature	symbolRemoved	ersInfrastructuresS1V2	n	../symbol_images/PNG_Infrastructures_S1/Trans_Rest_Stop_S1.png	
+Infrastructures	69	Ship Anchorage	TransportationFeature	symbolKept	ersInfrastructuresS1V2	o	../symbol_images/PNG_Infrastructures_S1/Trans_Ship_Anchorage_S1.png	
+Infrastructures	70	Toll Facility	TransportationFeature	symbolKept	ersInfrastructuresS1V2	p	../symbol_images/PNG_Infrastructures_S1/Trans_Toll_Facility_S1.png	
+Infrastructures	71	Traffic Control Point	TransportationFeature	symbolConsider	ersInfrastructuresS1V2	q	../symbol_images/PNG_Infrastructures_S1/Trans_Traffic_Control_Point_S1.png	
+Infrastructures	72	Traffic Inspection Facility	TransportationFeature	symbolKept	ersInfrastructuresS1V2	r	../symbol_images/PNG_Infrastructures_S1/Trans_Traffic_Inspection_Facility_S1.png	
+Infrastructures	73	Tunnel	TransportationFeature	symbolKept	ersInfrastructuresS1V2	s	../symbol_images/PNG_Infrastructures_S1/Trans_Tunnel_S1.png	
+Infrastructures	74	Water Supply Infrastructure	Theme	symbolKept	ersInfrastructuresS1V2	t	../symbol_images/PNG_Infrastructures_S1/Water_Supply_Infrastructure_Theme_S1.png	
+Infrastructures	75	Critical Valves	Water SupplyFeature	symbolKept	ersInfrastructuresS1V2	u	../symbol_images/PNG_Infrastructures_S1/Water_Critical_Valves_S1.png	
+Infrastructures	76	Dam	Water SupplyFeature	symbolKept	ersInfrastructuresS1V2	v	../symbol_images/PNG_Infrastructures_S1/Water_Dam_S1.png	
+Infrastructures	77	Discharge Outfall	Water SupplyFeature	symbolKept	ersInfrastructuresS1V2	w	../symbol_images/PNG_Infrastructures_S1/Water_Discharge_Outfall_S1.png	
+Infrastructures	78	Ground Well	Water SupplyFeature	symbolKept	ersInfrastructuresS1V2	x	../symbol_images/PNG_Infrastructures_S1/Water_Ground_Water_Well_S1.png	
+Infrastructures	79	Pumping Station	Water SupplyFeature	symbolConsider	ersInfrastructuresS1V2	y	../symbol_images/PNG_Infrastructures_S1/Water_Pumping_Station_S1.png	
+Infrastructures	80	Reservoir	Water SupplyFeature	symbolConsider	ersInfrastructuresS1V2	z	../symbol_images/PNG_Infrastructures_S1/Water_Reservoir_S1.png	
+Infrastructures	81	Storage Tower	Water SupplyFeature	symbolConsider	ersInfrastructuresS1V2	{	../symbol_images/PNG_Infrastructures_S1/Water_Storage_Tower_S1.png	
+Infrastructures	82	Surface Water Intake	Water SupplyFeature	symbolKept	ersInfrastructuresS1V2	}	../symbol_images/PNG_Infrastructures_S1/Water_Surface_Water_Intake_S1.png	
+Infrastructures	83	Water Treatment Facility	Water SupplyFeature	symbolConsider	ersInfrastructuresS1V2	~	../symbol_images/PNG_Infrastructures_S1/Water_Treatment_Facility_S1.png	
+NaturalEvents	1	Natural Events Background Symbol	Background	symbolKept	ersNaturalEventsS1V2	!	../symbol_images/PNG_Natural_Events/Blank_Natural_Event_A.png	
+NaturalEvents	2	Natural Events Frame Symbol	Frame	symbolKept	ersNaturalEventsS1V2	#	../symbol_images/PNG_Natural_Events/Blank_Natural_Event_B.png	
+NaturalEvents	4	After Shock	GeologicFeature	symbolKept	ersNaturalEventsS1V2	A	../symbol_images/PNG_Natural_Events/Geo_After_Shock.png	
+NaturalEvents	*5	Avalanche	GeologicFeature	symbolChanged	ersNaturalEventsS1V2	B	../symbol_images_chng/PNG_Natural_Events/Geo_Avalanche_ch.png	
+NaturalEvents	6	Earth Quake Epicenter	GeologicFeature	symbolKept	ersNaturalEventsS1V2	C	../symbol_images/PNG_Natural_Events/Geo_Earth_Quake_Epicenter.png	
+NaturalEvents	7	Landslide	GeologicFeature	symbolKept	ersNaturalEventsS1V2	D	../symbol_images/PNG_Natural_Events/Geo_Landslide.png	
+NaturalEvents	8	Subsidence	GeologicFeature	symbolConsider	ersNaturalEventsS1V2	E	../symbol_images/PNG_Natural_Events/Geo_Subsidence.png	
+NaturalEvents	9	Volcanic Eruption	GeologicFeature	symbolConsider	ersNaturalEventsS1V2	F	../symbol_images/PNG_Natural_Events/Geo_Volcanic_Eruption.png	
+NaturalEvents	10	Volcanic Threat	GeologicFeature	symbolConsider	ersNaturalEventsS1V2	G	../symbol_images/PNG_Natural_Events/Geo_Volcanic_Threat.png	
+NaturalEvents	12	Drizzle	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	H	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Drizzle.png	
+NaturalEvents	13	Drought	Hydro-MeteorologicFeature	symbolConsider	ersNaturalEventsS1V2	I	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Drought.png	
+NaturalEvents	14	Flood	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	J	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Flood.png	
+NaturalEvents	15	Fog	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	K	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Fog.png	
+NaturalEvents	16	Hail	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	L	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Hail.png	
+NaturalEvents	17	Inversion	Hydro-MeteorologicFeature	symbolConsider	ersNaturalEventsS1V2	M	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Inversion.png	
+NaturalEvents	18	Rain	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	N	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Rain.png	
+NaturalEvents	19	Sand Dust Storm	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	O	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Sand_Dust_Storm.png	
+NaturalEvents	20	Snow	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	P	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Snow.png	
+NaturalEvents	21	Thunder Storm	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	Q	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Thunder_Storm.png	
+NaturalEvents	22	Tornado	Hydro-MeteorologicFeature	symbolSmoothed	ersNaturalEventsS1V2	R	../symbol_images_chng/PNG_Natural_Events/Hydro_Meteor_Tornado_ch.png	
+NaturalEvents	23	Tropical Cyclone	Hydro-MeteorologicFeature	symbolKept	ersNaturalEventsS1V2	S	../symbol_images/PNG_Natural_Events/Hydro_Meteor_Tropical_Cyclone.png	
+NaturalEvents	24	Tsunami	Hydro-MeteorologicFeature	symbolSmoothed	ersNaturalEventsS1V2	T	../symbol_images_chng/PNG_Natural_Events/Hydro_Meteor_Tsunami_ch.png	
+NaturalEvents	*26	Bird Infestation	InfestationFeature	symbolAdded	ersNaturalEventsS1V2	U	../symbol_images_chng/PNG_Natural_Events/Infestation_Bird_ch.png	
+NaturalEvents	27	Insect Infestation	InfestationFeature	symbolConsider	ersNaturalEventsS1V2	V	../symbol_images/PNG_Natural_Events/Infestation_Insect.png	
+NaturalEvents	28	Microbial Infestation	InfestationFeature	symbolConsider	ersNaturalEventsS1V2	W	../symbol_images/PNG_Natural_Events/Infestation_Microbial.png	
+NaturalEvents	29	Reptile Infestation	InfestationFeature	symbolSmoothed	ersNaturalEventsS1V2	X	../symbol_images_chng/PNG_Natural_Events/Infestation_Reptile_ch.png	
+NaturalEvents	30	Rodent Infestation	InfestationFeature	symbolKept	ersNaturalEventsS1V2	Y	../symbol_images/PNG_Natural_Events/Infestation_Rodent.png	
+DamageOperational	1	Incident	Damage/Operational	symbolKept	ersDamageOperationalS1V2	A	../symbol_images/PNG_Damage_Operational/Incident.png	
+DamageOperational	2	Natural Event	Damage/Operational	symbolKept	ersDamageOperationalS1V2	B	../symbol_images/PNG_Damage_Operational/Natural_Event.png	
+DamageOperational	3	Operation	Damage/Operational	symbolKept	ersDamageOperationalS1V2	C	../symbol_images/PNG_Damage_Operational/Operation_S1.png	
+DamageOperational	4	Operation	Damage/Operational	symbolKept	ersDamageOperationalS1V2	D	../symbol_images/PNG_Damage_Operational/Operation_S2.png	
+DamageOperational	5	Operation	Damage/Operational	symbolKept	ersDamageOperationalS1V2	E	../symbol_images/PNG_Damage_Operational/Operation_S3.png	
+DamageOperational	6	Operation	Damage/Operational	symbolKept	ersDamageOperationalS1V2	F	../symbol_images/PNG_Damage_Operational/Operation_S4.png	
+DamageOperational	7	Infrastructure	Damage/Operational	symbolKept	ersDamageOperationalS1V2	G	../symbol_images/PNG_Damage_Operational/Infrastructure_S1.png	
+DamageOperational	8	Infrastructure	Damage/Operational	symbolKept	ersDamageOperationalS1V2	H	../symbol_images/PNG_Damage_Operational/Infrastructure_S2.png	
+DamageOperational	9	Infrastructure	Damage/Operational	symbolKept	ersDamageOperationalS1V2	I	../symbol_images/PNG_Damage_Operational/Infrastructure_S3.png	
+DamageOperational	10	Infrastructure	Damage/Operational	symbolKept	ersDamageOperationalS1V2	J	../symbol_images/PNG_Damage_Operational/Infrastructure_S4.png	

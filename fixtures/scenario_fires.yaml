@@ -1,0 +1,38 @@
+# The fire fixtures (DN-021 sections 3 and 7; HB-129 Part A step 1, as ADDENDUM-01 section 1 amends it). AUTHORED by
+# the scenario author. Read by scripts/build_scenario_briefs.py. Each
+# `fires` block is carried into fixtures/scenarios.yaml and docs/briefs/<id>/scenario.json beside the server's `incident`, as
+# scenario_releases.yaml's blocks are carried. The server never sees a `fire` block.
+#
+# `fires`: the smoke client's inputs the brief's weather does not give (hazbrief.brief.vsmoke_driver.Inputs):
+# the PM2.5 emission rate and the heat release. Both are the example values of the held manual
+# (usfs-lavdas-1996-vsmoke-users-manual; DN-021 section 10), so each is {value, source: "<doc_id> p. <page>, the manual's
+# example"}, read by eye from the scanned page (no text layer; docs/evidence/hb150/vsmoke_manual_example.json). The
+# smoke layer itself is a future use (HB-150 Part C): no held open engine builds, so no run uses them yet.
+#
+# Wind, stability and mixing height are carried as every other fixture carries weather: the scenario's wind block and
+# the NWS exchanges recorded at the fixture's point and as-given time (fixtures/exchanges/, keyed by URL). The fire
+# sits at a point and time an existing fixture recorded, so its weather replays.
+#
+# `scenarios`: fixtures the server takes no call for. None is held: a fire with no load (a brush fire) has no ID number,
+# placard or guide number, so its brief was almost empty and is not kept as a sample. The burning tank truck is an ERG
+# incident and is in the scenario manifest (un1203-fire-i83).
+
+fires:
+  # A burning gasoline tank truck (UN1203, Guide 128) on I-83 at the Maryland-Pennsylvania line, daytime: the point
+  # and as-given time of un1203-i83, with fire involved.
+  un1203-fire-i83:
+    kind: tank truck fire
+    emission_rate_g_s: &example_pm
+      value: 47.0
+      source: >-
+        usfs-lavdas-1996-vsmoke-users-manual p. 121, the manual's example (Appendix III echo, period 1: EMTQPM 47 g/s,
+        total particulate matter)
+    heat_release_w: &example_heat
+      value: 590000000.0
+      source: >-
+        usfs-lavdas-1996-vsmoke-users-manual p. 121, the manual's example (Appendix III echo, period 1: EMTQH 590 MW)
+    note: &manual_example >-
+      the VSMOKE manual's worked example, as DN-021 section 10 directs until a held fuel-consumption source lands; not
+      this fire's own figures (HB-150, Issue f7196297; the page image is docs/evidence/hb150/vsmoke_manual-121.png)
+
+scenarios: []

@@ -1,0 +1,17 @@
+---
+# An example Cloud Foundry manifest for the server, over HTTP. It is not deployed anywhere, and it sets no route.
+#
+# The HTTP route has no authentication, so do not add a route or widen MCP_HOST before the items in
+# docs/SECURITY.md section 10 are done. The platform sets PORT at run time; app.py reads it and serves HTTP.
+applications:
+  - name: hazbrief
+    buildpacks:
+      - python_buildpack
+    command: PYTHONPATH=src python -m hazbrief.app
+    health-check-type: http
+    health-check-http-endpoint: /health
+    env:
+      PYTHONUNBUFFERED: 1
+    no-route: true
+    disk_quota: 1G
+    memory: 256M

@@ -1,0 +1,87 @@
+# The pitch deck's file record. The deck is made by hand from docs/submission/pitch_src/ and is not generated from
+# docs/submission/deck.yaml; that technical deck (deck.yaml, deck.html) is its appendix. After a rebuild, update the
+# sha256 values below. tests/test_hb220_accepted_pitch_deck.py holds each file to its sha256 and each number to the
+# file it was read from.
+
+accepted:
+  first_shown: "2026-11-22"
+  revised: "2026-12-23"
+
+files:
+  - path: docs/submission/pitch_deck.pdf
+    sha256: 7df837f20db2f92a601544bfe202f3f50a1bce85adbfa9e31b9e79a1605e4884
+    pages: 15
+  - path: docs/submission/pitch_deck.html
+    sha256: 1800db202b5d32e521f05e7332458a2fcf9a238680237ca7510021eff6bbe0c0
+
+# The sources (docs/submission/pitch_src/README.md).
+sources:
+  - path: docs/submission/pitch_src/build.py
+    sha256: 0b2718066da6ccad31d7ade6e030818dd6928c430974e6ecce2b1c741a54e809
+  - path: docs/submission/pitch_src/render.py
+    sha256: 9801a1e7e030e9bcda63052797e0b76367b71520c6cfce6f997e3bb1bacdd01c
+  - path: docs/submission/pitch_src/shot.py
+    sha256: cf3fe8e7c24247aea213e42cb49a329e0bf18c60a740320cf15f530c311d2d08
+  - path: docs/submission/pitch_src/crops.py
+    sha256: 5b11c4a1a0658e372f20d9738ff6b859a6d39063e3c4b488ba8a01e94a89e7d1
+  - path: docs/submission/pitch_src/img_check.jpg
+    sha256: 343bed29a8e41704f1bff8522e70bff0950840c12401050bc4e4991ba15142f4
+  - path: docs/submission/pitch_src/img_cloud15.jpg
+    sha256: 0c869a8b4b7883da625234c5cc3f4dbe50976ecff33474218cc5df62cb826bfa
+  - path: docs/submission/pitch_src/img_cloud75.jpg
+    sha256: 63c39a73ebd90e7b875d6c705a01d2ed4831d3f9216d1e1fbcc2cdf88bb89e73
+  - path: docs/submission/pitch_src/img_form.jpg
+    sha256: a1dd9da033cb1297ad3c2d54fec8fbc4582e016c9d41fe1200f6263b2df904a2
+  - path: docs/submission/pitch_src/img_hero.jpg
+    sha256: 6dce1f73a0d581961833b447172294837eb6d70ebb8bb2f82a340ca89231a164
+  - path: docs/submission/pitch_src/img_ics.jpg
+    sha256: eb188aab0beb9bf5ee77b23f923aa3d2208e8f9cc33d03c21f17ab2d2e8adf84
+  - path: docs/submission/pitch_src/img_map.jpg
+    sha256: cb659e00317a90b622e570d91f661afe10a7b198c94777dff302451de3d0539e
+  - path: docs/submission/pitch_src/img_out.jpg
+    sha256: 400b921b3723aa451983aa5e9db34f3c0096f798b4b4c4afd64e7e70b32237ac
+  - path: docs/submission/pitch_src/img_start.jpg
+    sha256: da91938ffd6e62e621418707480b3cd121a83a2d04b59ffba63bf949ce53c887
+
+# The numbers the deck prints, each with the held file it was read from. `printed` is the deck's text; `held` is
+# the value as the file holds it; `match` is how the test compares them (exact: the held text is in the file;
+# rounded: the printed whole number is within half a unit of the held value; count: the file holds that many rows).
+numbers:
+  - printed: "24,265"
+    what: hazmat transportation incidents reported to PHMSA, all modes, 2023
+    file: docs/incidents/problem_scale.tsv
+    held: "24,265"
+    match: exact
+  - printed: "66"
+    what: incidents a day, about (24,265 / 365)
+    file: docs/evidence/hb127/base_rates.tsv
+    held: "66.5"
+    match: rounded
+  - printed: "146"
+    what: rail accidents in which a car released hazmat, 2016 to 2025
+    file: docs/incidents/problem_scale.tsv
+    held: "146"
+    match: exact
+  - printed: "$209.5M"
+    what: those accidents' reported damage, equipment and track, 2016 to 2025
+    file: docs/incidents/problem_scale.tsv
+    held: "209.5"
+    match: exact
+  - printed: "11,740"
+    what: facilities filing a worst-case release scenario (40 CFR 68.25), about
+    file: docs/evidence/hb216/planning_uses.md
+    held: "11,740"
+    match: exact
+  - printed: "Seven tools"
+    what: the server's tools
+    file: README.md
+    held: the rows of the Tools table
+    match: count
+
+# The deck's times, from recorded live runs: seconds to the first cloud picture and to the last section. The deck
+# prints them as "the first gas cloud in 1.5 to 3 minutes, everything in 11 to 18".
+times:
+  - {run: "prepared chlorine scenario, that day's weather", first_cloud_s: 135.7, last_section_s: 801.6}
+  - {run: "prepared ammonia scenario, moved, that day's weather", first_cloud_s: 83.3, last_section_s: 848.4}
+  - {run: "typed ammonia line", first_cloud_s: 179.8, last_section_s: 1093.0}
+  - {run: "typed chlorine line", first_cloud_s: 180.4, last_section_s: 668.2}

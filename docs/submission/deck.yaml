@@ -1,0 +1,776 @@
+# The technical deck's text: the same slides as docs/submission/deck.html, as data. The two are edited together.
+#
+# Every item names its `source`: the file its sentence restates or its number is read from. A JSON source names the
+# `field` (a key path) the number sits under. DN- and HBD- ids are private working records, not published.
+#
+# Item kinds: quote | label + value | code | table | figure | diagram. `accent: true` marks the one item per slide
+# drawn in the accent colour. A slide's `notes` are items of the same kinds, printed in the speaker notes.
+
+build:
+  html_out: docs/submission/deck.html
+  # House style: Calibri, white, black or grey text, one orange accent.
+  # Carlito is Calibri's metric-compatible open font; the rest of the stack is the fallback.
+  font: Calibri
+  font_stack: "Calibri, Carlito, 'Segoe UI', Arial, sans-serif"
+  code_font: Consolas
+  code_font_stack: "Consolas, 'Liberation Mono', Menlo, monospace"
+  colors:
+    background: "FFFFFF"
+    text: "000000"
+    muted: "595959"
+    rule: "BFBFBF"
+    header_fill: "F2F2F2"
+    # Orange with 5.2:1 contrast on white (WCAG 2.1 relative luminance), which meets AA for body
+    # text; the lighter Office orange C55A11 is 4.3:1 and does not.
+    accent: "C2410C"
+  # The HTML deck's canvas (reveal.js scales it to the window) and its sizes in px.
+  html:
+    width: 1280
+    height: 720
+    title_px: 40
+    body_px: 24
+    body_dense_px: 21
+    table_px: 18
+    small_px: 14
+    # a screenshot's width beside its text (a 1440 by 1043 window at this width)
+    shot_px: 640
+  # Pinned CDN builds; the HTML deck needs no build step and opens from file://.
+  cdn:
+    reveal_css: https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css
+    reveal_js: https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js
+    reveal_notes: https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js
+    mermaid_js: https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js
+  # Mermaid's theme.
+  mermaid_theme:
+    theme: base
+    themeVariables:
+      fontFamily: "Calibri, Carlito, Arial, sans-serif"
+      fontSize: 16px
+      primaryColor: "#FFFFFF"
+      primaryTextColor: "#000000"
+      primaryBorderColor: "#595959"
+      lineColor: "#595959"
+      clusterBkg: "#F2F2F2"
+      clusterBorder: "#BFBFBF"
+      edgeLabelBackground: "#FFFFFF"
+
+# The deck's four parts, in order.
+parts:
+  problem: Problem statement
+  solution: Solution overview
+  technical: Technical approach and key decisions
+  demonstration: Demonstration of functionality
+
+slides:
+  - id: title
+    part: title
+    title: hazbrief
+    accent_title: true
+    items:
+      - quote: >-
+          A Model Context Protocol (MCP) server for hazmat incidents, first shown at the GSA MCP hackathon in
+          November 2026.
+        source: README.md
+      - quote: https://github.com/brockwebb/hazbrief
+        source: server.json
+
+  # ---- 1. Problem statement
+
+  - id: problem-scale
+    part: problem
+    title: How big the problem is
+    dense: true
+    items:
+      - label: Hazmat transportation incidents reported to the federal hazmat safety agency, all modes, 2023
+        value: "24,265"
+        source: docs/incidents/problem_scale.tsv
+        accent: true
+      - label: Rail accidents releasing hazmat, 2016-2025
+        value: "146 (14.6 a year)"
+        source: docs/incidents/problem_scale.tsv
+      - label: Their reported damage
+        value: "$209.5 million ($20.9 million a year)"
+        source: docs/incidents/problem_scale.tsv
+      - figure:
+          path: docs/incidents/problem_us_damage.svg
+          alt: >-
+            Map of the conterminous United States, 2016-2025: one circle for each of the 146 rail accidents in which
+            a car released hazmat, its area its reported damage (largest $15.8 million), over grey cells where any
+            rail equipment accident happened.
+          alt_source: docs/incidents/problem_scale.md
+    notes:
+      - quote: >-
+          Their damage in dollars is not held.
+        source: docs/incidents/problem_scale.md
+      - quote: >-
+          Mark area: reported damage to equipment and track (Blocks 36 and 37), dollars as reported.
+        source: docs/incidents/problem_scale.md
+      - quote: Highway, air and water releases (PHMSA 5800.1) are not held.
+        source: docs/incidents/problem_scale.md
+
+  - id: planning-uses
+    part: problem
+    title: Already required to plan
+    items:
+      - label: Facilities filing a worst-case release scenario (title 40 Code of Federal Regulations, section 68.25)
+        value: about 11,740
+        source: docs/evidence/hb216/planning_uses.md
+      - quote: >-
+          Local emergency planning committees plan for releases (Emergency Planning and Community Right-to-Know Act,
+          section 303).
+        source: docs/evidence/hb216/planning_uses.md
+      - quote: "Built: a what-if brief from a stated wind."
+        source: docs/evidence/hb216/planning_uses.md
+        accent: true
+      - quote: "Next: a worst-case scenario builder."
+        source: docs/evidence/hb216/planning_uses.md
+      - quote: "Also proposed: exercises, pre-incident plans, siting, zoning."
+        source: docs/evidence/hb216/planning_uses.md
+    notes:
+      - quote: >-
+          The fixed conditions of the worst case are in 40 CFR 68.22: a wind speed of 1.5 meters per second and F
+          atmospheric stability class.
+        source: docs/evidence/hb216/planning_uses.md
+      - quote: >-
+          EPA's 2026 proposed rule counts 11,510 registered facilities in 2023, down from 12,396 in 2014
+        source: docs/evidence/hb216/planning_uses.md
+      - quote: "Not built: the worst-case scenario builder is Issue `d54dbcb8`."
+        source: docs/evidence/hb216/planning_uses.md
+      - quote: >-
+          The proposed uses are the project's own, not a held source's claim.
+        source: docs/evidence/hb216/planning_uses.md
+      - quote: No source is held for the zoning use.
+        source: docs/evidence/hb216/planning_uses.md
+
+  - id: problem-rates
+    part: problem
+    title: How often, how large, what it costs
+    items:
+      - table:
+          header: [Measure, Value, Period]
+          rows:
+            - cells: ["Hazmat transportation incidents reported to the federal hazmat safety agency, all modes", "24,265", "2023"]
+              source: docs/evidence/hb127/base_rates.tsv
+              accent: true
+            - cells: ["Hazmat transportation incidents per day, all modes", "66.5", "2023"]
+              source: docs/evidence/hb127/base_rates.tsv
+            - cells: ["Share of incidents related to a vehicle accident or a derailment", "0.5 percent", "2023"]
+              source: docs/evidence/hb127/base_rates.tsv
+            - cells: ["Events with chlorine alone in which an evacuation was ordered", "39.5 percent", "1993-2000"]
+              source: docs/evidence/hb127/base_rates.tsv
+            - cells: ["Largest evacuation ever from an accident at a facility under the Environmental Protection Agency's (EPA) risk management rule", "50,000 persons", "2019"]
+              source: docs/evidence/hb127/base_rates.tsv
+            - cells: ["Accident damages at those facilities, in dollars, EPA's figure", "$540.23 million a year", "2016-2020"]
+              source: docs/evidence/hb127/base_rates.tsv
+    notes:
+      - quote: TSAR 2024 Table 5-5 as printed carries incidents only.
+        source: docs/evidence/hb127/base_rates.tsv
+      - quote: "Derived: 24,265 / 365 days. An average; the source prints no daily rate."
+        source: docs/evidence/hb127/base_rates.tsv
+      - quote: >-
+          The rule says these omit responder costs, property-value losses, unmonetized evacuation
+          and sheltering costs and health risks
+        source: docs/evidence/hb127/base_rates.tsv
+
+  - id: problem
+    part: problem
+    title: "Today's tools draw the area, not who is inside it"
+    dense: true
+    items:
+      - figure:
+          path: docs/incidents/incident_hotspots_mid_atlantic.svg
+          alt: >-
+            Map of the Mid-Atlantic region, 2016-2025: 4 rail hazmat releases (Washington DC
+            2016, Reading, PA 2017, Hyndman, PA 2017, Baltimore, MD 2019) coloured by severity
+            over the grey trace of every rail equipment accident, with the Point of Rocks and
+            Wilson Bridge fixtures marked; no Gi* hot cell lies in the region
+          alt_source: docs/incidents/incident_hotspots.md
+      - quote: >-
+          From 2016 to 2025, 146 rail incidents released hazmat in the contiguous United States; 4 of them in the
+          Mid-Atlantic region our test scenarios cover.
+        source: [docs/incidents/incident_hotspots.md]
+      - quote: >-
+          Today's tools draw the area at risk; they do not say who is inside it: residents, workers, schools in
+          session, hospitals.
+        source: [DN-001]
+      - quote: Today the incident's planning staff put that picture together by hand.
+        source: [DN-001]
+        accent: true
+      - quote: This server automates that work, not the physics.
+        source: [DN-001]
+    notes:
+      - quote: That fusion is done today by a Situation Unit by hand.
+        source: DN-001
+      - quote: >-
+          They do not say who is inside it, which group quarters cannot be moved, which schools
+          are in session, which hospital is inside the zone and therefore a casualty site rather
+          than a receiver, or what the daytime worker population is against the residential
+          count.
+        source: DN-001
+      - quote: >-
+          The reader is an Incident Commander or a Planning Section Chief under time pressure.
+        source: docs/stylebook/COMMANDER_STYLEBOOK.md
+
+  # ---- 2. Solution overview
+
+  - id: solution
+    part: solution
+    title: "In: the incident. Out: a brief"
+    dense: true
+    items:
+      - figure:
+          path: docs/submission/demo/csx_night_first_view.png
+          alt: >-
+            the live page, served by replay, its first view once the run has finished: the EXERCISE banner, the header line, the
+            layers, the map with the ERG footprint and the modelled cloud, and the operator
+            checklist
+      - quote: >-
+          Given a hazmat accident in transport (material, container, place, time), it gathers public federal data
+          into the area to protect, warnings that each name their source, and a draft Incident Command System
+          briefing form (ICS 201).
+        source: [DN-001]
+        accent: true
+      - quote: Every distance comes from the federal Emergency Response Guidebook (ERG).
+        source: [DN-001]
+      - quote: The server runs no dispersion model; the application draws a labelled modelled cloud.
+        source: README.md
+      - quote: No tool result and no ICS 201 carries a modelled value.
+        source: README.md
+    notes:
+      - quote: >-
+          Under it, one row: the layers and their legend in a collapsible left column, the map in
+          the centre with its view and overlay switches at its top right and a tabbed panel under
+          it (closed on first paint), and the operator checklist in a collapsible right column.
+        source: docs/ARCHITECTURE.md
+      - quote: The header carries the EXERCISE banner
+        source: docs/ARCHITECTURE.md
+
+  - id: solution-clock
+    part: solution
+    title: The modelled gas cloud, by level of health effect, over time
+    dense: true
+    items:
+      - figure:
+          path: docs/evidence/hb192/csx_night_frame_180.png
+          alt: >-
+            after the run, the time control on the frame at 180 minutes (Play steps 15 minutes at a time)
+      - quote: >-
+          The application draws one modelled cloud for each level of health effect (Acute Exposure Guideline
+          Levels AEGL-3, AEGL-2 and AEGL-1), from the one model a published test chooses for the release.
+        source: [README.md]
+      - quote: >-
+          The cloud is drawn for every 15 minutes of its time, each step shown as soon as it is computed, with a
+          Play control.
+        source: [README.md]
+        accent: true
+      - quote: The protective action distance is the guidebook's.
+        source: [README.md]
+    notes:
+      - quote: none of the modelled layers is validated against observations of a release
+        source: README.md
+
+  - id: solution-timeline
+    part: solution
+    title: "The timeline, as evidence, and the checklist"
+    dense: true
+    items:
+      - figure:
+          path: docs/submission/demo/csx_night_timeline.png
+          alt: >-
+            the brief's Timeline page, what the modelled cloud reaches and when, in time order
+      - quote: >-
+          The timeline is evidence, and the list of events for an exercise; it is not the commander's view for
+          decisions.
+        source: [README.md]
+      - quote: Each row is one place reaching one health-effect level.
+        source: docs/briefs/csx-point-of-rocks-night/timeline.html
+      - quote: >-
+          The checklist exists to remind the reader to think critically about the brief and the quality of its
+          information.
+        source: [docs/ARCHITECTURE.md]
+        accent: true
+      - quote: A line that later data made false is struck through, not removed.
+        source: [docs/ARCHITECTURE.md]
+    notes:
+      - quote: >-
+          The checklist (HB-141) holds the cue lines, the integrity items, the flags in priority
+          order, each degraded section's label and one line per source, each with its receipt
+        source: docs/ARCHITECTURE.md
+
+  - id: thesis
+    part: solution
+    title: "A contention: the person checks"
+    dense: true
+    items:
+      - figure:
+          path: docs/evidence/hb192/csx_night_tevv_benchmarks.png
+          alt: the brief's test and evaluation (TEVV) page, at section T60
+      - quote: >-
+          This is a design position. It is a contention, and this evaluation does not test it.
+        source: [docs/submission/EVALUATION.md]
+      - quote: The person's effort goes to checking what is shown, not to setup.
+        source: docs/submission/EVALUATION.md
+        accent: true
+      - quote: A responder should not need training on this software.
+        source: docs/submission/EVALUATION.md
+    notes:
+      - quote: >-
+          The checklist exists to remind the reader to think critically about the brief and the quality of its information: the uncertainty of
+          the assumptions, the fidelity of the models, the timeliness of the data.
+        source: docs/ARCHITECTURE.md
+      - quote: >-
+          The expertise the brief asks of them is the chemistry and the response, and the one cognitive act it is built around is checking.
+        source: docs/submission/EVALUATION.md
+
+  - id: uses
+    part: solution
+    title: Other uses
+    items:
+      - quote: >-
+          A quick answer: the material's four-digit number and a place in, first actions out, short enough to read
+          aloud.
+        source:
+          - DN-022
+        accent: true
+      - quote: "A drill generator: practice scenarios placed along a named rail line or road."
+        source: a design decision, not published
+      - quote: "The list of events for an exercise, filled from the timeline: each event's number, time and message."
+        source: [docs/briefs/csx-point-of-rocks-night/timeline.html]
+      - quote: A worst-case scenario builder, perhaps a top-five list for exercises and planning.
+        source: docs/FUTURE_WORK.md
+      - quote: "Who is there by day: workers as well as residents."
+        source: [DN-001]
+    notes:
+      - quote: >-
+          Climatology is not a wind source for a brief; it belongs to the deferred planning
+          product.
+        source: a design decision, not published
+
+  # ---- 3. Technical approach and key decisions
+
+  - id: tools
+    part: technical
+    title: Seven tools, each a question a commander asks
+    items:
+      - table:
+          header: [Tool, What it reads]
+          rows:
+            - cells: ["`assess_incident`", "bundled reference data; sunrise and sunset by the federal solar equations"]
+              source: [docs/ARCHITECTURE.md]
+            - cells:
+                - "`protective_action_footprint`"
+                - bundled reference data; the National Weather Service forecast when no wind is given
+              source: [docs/ARCHITECTURE.md]
+            - cells: ["`population_at_risk`", "Census Bureau maps and population counts; a cached file of where people work"]
+              source: [docs/ARCHITECTURE.md]
+            - cells:
+                - "`facilities_in_footprint`"
+                - federal maps of buildings, water and transport; a cached file of hospitals and nursing homes
+              source: [docs/ARCHITECTURE.md]
+            - cells: ["`receiving_hospitals`", "the cached file of hospitals and nursing homes only"]
+              source: [docs/ARCHITECTURE.md]
+            - cells: ["`material_response_guidance`", "bundled reference data only"]
+              source: [docs/ARCHITECTURE.md]
+            - cells:
+                - "`build_ics_201`"
+                - the six tools above; Census Bureau places, counties and roads; National Weather Service points
+              source: [docs/ARCHITECTURE.md]
+      - quote: The `hazbrief brief` application is a client of the server, not part of it.
+        source: README.md
+        accent: true
+    notes:
+      - quote: "Every tool is annotated `readOnlyHint: true`."
+        source: docs/ARCHITECTURE.md
+
+  - id: architecture
+    part: technical
+    title: Built ahead of time, served at run time
+    items:
+      - diagram:
+          source: docs/ARCHITECTURE.md
+          block: 0
+      - quote: >-
+          It reads seven checked data files, two cached file sets and six live federal services. It writes nothing
+          back and calls no model.
+        source: [docs/ARCHITECTURE.md]
+        accent: true
+      - quote: No database is opened at runtime
+        source: docs/ARCHITECTURE.md
+
+  - id: engines
+    part: technical
+    title: One model per release, and a source on every number
+    items:
+      - quote: >-
+          A published test (the critical Richardson number) classes the release as a dense gas, a gas that drifts
+          with the air, or not classed.
+        source: [README.md]
+      - quote: >-
+          A dense gas is modelled by SCICHEM, a dispersion model from the Electric Power Research Institute, on the
+          forecast wind, hour by hour.
+        source: [README.md]
+      - quote: A release the test cannot class is not modelled, and the brief says why.
+        source: [README.md]
+      - quote: >-
+          Every number carries its source: the tool output it came from, with its value, or a document and page.
+        source: [docs/ARCHITECTURE.md]
+        accent: true
+      - label: Point of Rocks night scenario, first picture of the cloud; the page's size before and after a fix
+        value: 14.2 seconds; 6.62 megabytes, then 3.39 megabytes
+        source: docs/submission/EVALUATION.md
+    notes:
+      - label: csx night, the engine's seconds to its first 15-minute frame
+        value: "14.207"
+        source: docs/evidence/hb192/frames.tsv
+      - label: csx night, brief.html MB before HB-192
+        value: "6.62"
+        source: docs/evidence/hb189/live_load.tsv
+      - label: csx night, brief.html MB after HB-192
+        value: "3.39"
+        source: docs/evidence/hb192/live_load.tsv
+      - quote: >-
+          Every ERG guide is routed: where its chemistry takes a release model, the modelled
+          layers apply; where it does not (explosives, radioactive materials, oxidisers, solids
+          and others), the brief says so in the guide's own words and draws neither
+        source: README.md
+
+  - id: decisions
+    part: technical
+    title: Two decisions the evaluation forced
+    items:
+      - quote: >-
+          A rule the language model is expected to follow is a hope. A rule the server applies, with its reason in
+          the output, is a guarantee, and the model only narrates it.
+        source: [docs/submission/EVALUATION.md]
+      - quote: A tool result that is correct but over the model's size limit never reaches the model.
+        source: [docs/submission/EVALUATION.md]
+        accent: true
+    notes:
+      - quote: >-
+          In 203 cells of the guidebook's distance tables the metric value was revised and the US-unit value left at its 2020 figure.
+        source: docs/submission/EVALUATION.md
+      - quote: >-
+          In the final run every reply named every candidate, and the governing one with its
+          distance, 36 of 36.
+        source: docs/submission/EVALUATION.md
+      - quote: >-
+          In the first agent pilot, `build_ics_201` answered 255,690 characters. Claude Code
+          refused it, because it caps a tool result at 25,000 tokens by default.
+        source: docs/submission/EVALUATION.md
+
+  - id: testing
+    part: technical
+    title: "How it is tested: four levels"
+    items:
+      - quote: Parts A to C run with no model; part D puts a model in front of the server.
+        source: docs/submission/EVALUATION.md
+        accent: true
+      - table:
+          header: [Level, What it tests]
+          rows:
+            - cells:
+                - "Part A: fixed rules on every output"
+                - Every output the tools can produce obeys the server's fixed rules.
+              source: [docs/submission/EVALUATION.md]
+            - cells:
+                - "Part B: saved scenarios rerun"
+                - No change moves any tool output on any saved scenario unnoticed.
+              source: [docs/submission/EVALUATION.md]
+            - cells:
+                - "Part C: live sources"
+                - >-
+                  Whether the federal sources the server reads still answer as they did when the test scenarios
+                  were recorded.
+              source: [docs/submission/EVALUATION.md]
+            - cells:
+                - "Part D: the language model's replies"
+                - Is every number and name in its reply backed by a tool output?
+              source: [docs/submission/EVALUATION.md]
+    notes:
+      - label: Part A, footprint outputs checked
+        value: "24,846"
+        source: eval/reports/2026-10-25_invariants.json
+        field: [parts, 2_footprint, counts, outputs]
+      - label: Part A, distances traced to a pack cell
+        value: "106,174"
+        source: eval/reports/2026-10-25_invariants.json
+        field: [parts, 5_provenance, counts, distances]
+      - label: Part B, scenario-tool outputs compared and differences
+        value: 121 and 0
+        source: eval/reports/2026-10-25_regression.json
+        field: [counts]
+      - label: Part C, live calls made, failed
+        value: 120, 0
+        source: eval/reports/2026-10-25_live.json
+        field: [calls]
+      - label: Part D, the demo model's grounding, pooled
+        value: 94.2 % (3,459 of 3,673)
+        source: eval/agent_runs/2026-10-25/intervals_vs_hb16b.json
+        field: [measures, claude-opus-5-5, grounding_rate_pooled, new]
+      - label: Part D, scenario pass
+        value: 92.6 % (50 of 54)
+        source: eval/agent_runs/2026-10-25/intervals_vs_hb16b.json
+        field: [measures, claude-opus-5-5, scenario_pass, new]
+      - label: The private repository's suite, last full run (HB-220), passed
+        value: "8,460"
+        source: docs/submission/EVALUATION.md
+      - quote: This repository has its own smaller suite, of about 3,900 tests.
+        source: docs/submission/EVALUATION.md
+
+  - id: benchmarks
+    part: technical
+    title: "Benchmarks: one field trial scored; others not yet"
+    dense: true
+    items:
+      - table:
+          header: [Compared, Ratio, 95 percent limits, "Statistically different?"]
+          rows:
+            - cells: ["SCICHEM against the measurements", "2.88", "1.58 to 5.27", "Yes, below"]
+              source: docs/evidence/hb214/benchmark_table.md
+              accent: true
+            - cells: ["SLAB against the measurements", "1.43", "0.83 to 2.47", "No"]
+              source: docs/evidence/hb214/benchmark_table.md
+            - cells: ["SCICHEM against HPAC", "1.66", "0.87 to 3.16", "No"]
+              source: docs/evidence/hb214/benchmark_table.md
+            - cells: ["SCICHEM against ALOHA", "1.35", "0.62 to 2.94", "No"]
+              source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          HPAC (Hazard Prediction and Assessment Capability) and ALOHA (Areal Locations of Hazardous Atmospheres)
+          are tools responders rely on; SLAB is hazbrief's second dense-gas model.
+        source: [docs/evidence/hb214/benchmark_table.md, README.md]
+    notes:
+      - label: The full table, every test with its definitions and notes, is in the evidence
+        value: docs/evidence/hb214/benchmark_table.html
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          Ratio: against the measurements, the geometric mean of measured over predicted concentration (MG); against
+          a tool, the run's MG divided by the tool's. 1 means no difference; above 1 means the run's concentrations
+          are lower.
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          Statistically different?: Yes when the 95 percent limits leave out 1, with below or above for the run's
+          concentrations; No when they include 1; Not yet tested where no run is held.
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          Jack Rabbit II Trial 7: one trial, five arcs at 0.2 to 5 km, all of one release, not five independent
+          releases.
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          The limits are Hanna, Strimaitis and Chang (1993), equation 34, at the 95 percent confidence level.
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          Why HPAC and ALOHA: they are the tools responders have relied on (design decision, 2026-11-20).
+        source: docs/submission/EVALUATION.md
+      - quote: >-
+          Two models can agree and both be wrong (Warner et al., page 40).
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          BENCH-0's minimum, doing as well as each tool: not statistically significant at 95 percent against HPAC or
+          ALOHA (one trial, five arcs).
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: no hazbrief run is held on Jack Rabbit II trials 1 or 6
+        source: docs/evidence/hb192/benchmark_rows.md
+
+  - id: limits
+    part: technical
+    title: What is next
+    items:
+      - quote: The timed decision view on the brief page
+        source: docs/FUTURE_WORK.md
+        accent: true
+      - quote: One population layer on the brief page
+        source: docs/FUTURE_WORK.md
+      - quote: Where a live brief's assembly time goes
+        source: docs/FUTURE_WORK.md
+      - quote: "Uncertainty zones around the cloud: an ensemble or a variance model"
+        source: docs/FUTURE_WORK.md
+      - quote: Evaluate the dense cloud on Jack Rabbit II trials 1 and 6 against the benchmark requirement (Trial 7 is run)
+        source: docs/FUTURE_WORK.md
+    notes:
+      - quote: Times on SLAB's area, and DN-028 ADDENDUM-14's "no times" wording
+        source: docs/FUTURE_WORK.md
+      - quote: Google traffic draws only on a page served with a key, and the key is refused on localhost
+        source: docs/FUTURE_WORK.md
+      - quote: Under a stable class, SCICHEM is below every measured trial arc and is not converged
+        source: docs/FUTURE_WORK.md
+      - quote: Night clouds leave the engine's domain, so reach and residents are lower bounds
+        source: docs/FUTURE_WORK.md
+      - quote: A release under one minute is modelled as one minute, which lowers the peak near the source
+        source: docs/FUTURE_WORK.md
+      - quote: "Held field trials not run: daytime, instantaneous, passive and Jack Rabbit II"
+        source: docs/FUTURE_WORK.md
+      - quote: Display refinement in design sessions with responders
+        source: docs/FUTURE_WORK.md
+      - quote: Smoke from a fire (VSMOKE)
+        source: docs/FUTURE_WORK.md
+      - quote: "A third dispersion engine, exploratory (cut 2026-11-15)"
+        source: docs/FUTURE_WORK.md
+
+  # ---- 4. Demonstration of functionality
+
+  - id: demo-outline
+    part: demonstration
+    title: "Demonstration: live, from the start page"
+    items:
+      - quote: "The start page lists the prepared scenarios: tests, each with a brief recorded at a past date."
+        source: [README.md, docs/submission/EVALUATION.md]
+      - quote: Open one as it was recorded, with its recorded weather.
+        source: [src/hazbrief/brief/orchestrator.yaml]
+      - quote: "Or run the same one with today's conditions: now, on today's forecast, every field open to change."
+        source: [README.md]
+        accent: true
+      - quote: "Or enter a new incident: a point on the map and a situation line."
+        source: [src/hazbrief/brief/orchestrator.yaml]
+      - quote: Then the brief page, its checklist, its test and evaluation page, and what is next.
+        source: [README.md]
+      - quote: The server on its own also answers any MCP client.
+        source: [README.md]
+    notes:
+      - quote: One server serves one brief; stop it with Ctrl-C and start it again for another.
+        source: README.md
+      - label: A live brief with today's conditions (HB-208, i83-md-pa-line-day), first frame and last section
+        value: 135.7 s and 801.6 s
+        source: docs/evidence/hb208/live/runs.tsv
+      - label: The recorded run (HB-208, un1005-i81), last section
+        value: 6.2 s
+        source: docs/evidence/hb208/live/runs.tsv
+
+  - id: demo-fallback
+    part: demonstration
+    title: "If the live demo fails: recorded run or packaged server"
+    dense: true
+    items:
+      - figure:
+          path: docs/evidence/hb192/csx_night_status_mid_run.png
+          alt: >-
+            the status line and the drawn outlines a live page shows at frame 5 of 24
+      - quote: "Open the recorded run instead, and say so."
+        source: docs/submission/demo/PREFLIGHT.md
+      - code: cp .env.example .env
+        source: README.md
+      - code: docker build -t hazbrief .
+        source: README.md
+      - code: docker run --rm -p 127.0.0.1:8080:8080 --env-file .env hazbrief
+        source: README.md
+      - quote: These lines were run as written; the health check answered and 7 tools were listed.
+        source: HB-197, not published
+        accent: true
+    notes:
+      - label: If a page does not load
+        value: the committed screenshots PREFLIGHT lists
+        source: docs/submission/demo/PREFLIGHT.md
+
+  # ---- Backup slides
+
+  - id: backup-model-use
+    part: technical
+    title: "Backup: each model, where it is appropriate, and its limits"
+    dense: true
+    items:
+      - quote: "MG: the geometric mean of measured over predicted concentration; 1 means no difference."
+        source: [docs/evidence/hb214/benchmark_table.md]
+      - table:
+          header: [Model, Provides, Appropriate for, Stable trials, Limits]
+          rows:
+            - cells:
+                - SCICHEM
+                - the levels, their times and the cloud on the forecast wind hour by hour
+                - a dense release under classes A to D, at every wind speed
+                - "observed over predicted MG 3.50 (95 percent 2.87 to 4.27)"
+                - Not established under classes E and F
+              source: src/hazbrief/brief/conditions.yaml
+              quoted: true
+              accent: true
+            - cells:
+                - SLAB
+                - every level's extent check
+                - where any hour of the horizon is class E or F
+                - MG 0.87 (95 percent 0.76 to 1.00)
+                - it gives no times and does not turn with the forecast
+              source: src/hazbrief/brief/conditions.yaml
+              quoted: true
+    notes:
+      - quote: it is not a dense-gas model, and no committed brief is passive
+        source: README.md
+      - quote: No held evaluation of either engine beyond 5 km.
+        source: src/hazbrief/brief/conditions.yaml
+
+  - id: backup-trial7-arcs
+    part: technical
+    title: "Backup: peak concentration on each arc, parts per million"
+    dense: true
+    items:
+      - table:
+          header: [Run, 0.2 km, 0.5 km, 1 km, 2 km, 5 km, 11 km]
+          rows:
+            - cells: ["Measured", "72,580", "22,686", "2,621", "1,417", "373", "50"]
+              source: docs/evidence/hb209/trial7_arcs.tsv
+              accent: true
+            - cells: ["HPAC, complex source", "31,372", "6,314", "2,633", "1,005", "278", "65.7"]
+              source: docs/evidence/hb209/trial7_arcs.tsv
+            - cells: ["HPAC, simple source", "55,916", "6,399", "2,230", "931", "270", "63.6"]
+              source: docs/evidence/hb209/trial7_arcs.tsv
+            - cells: ["ALOHA", "52,300", "14,100", "3,470", "497", "41", "6"]
+              source: docs/evidence/hb209/trial7_arcs.tsv
+            - cells: ["hazbrief, SCICHEM", "23,260", "6,466", "1,924", "532", "74.3", "14.9"]
+              source: docs/evidence/hb209/trial7_arcs.tsv
+            - cells: ["hazbrief, SLAB", "56,000", "12,500", "3,540", "957", "159", "32.6"]
+              source: docs/evidence/hb209/trial7_arcs.tsv
+      - quote: "hazbrief's SCICHEM run is below the measurements, a difference that is statistically significant at the 95 percent confidence level (MG 2.88, 95 percent limits 1.58 to 5.27, which exclude 1, on 5 arcs)"
+        source: docs/evidence/hb212/states.tsv
+      - quote: "the difference between hazbrief's SCICHEM run and HPAC's complex-source run is not statistically significant at the 95 percent confidence level"
+        source: docs/evidence/hb212/states.tsv
+    notes:
+      - quote: >-
+          Jack Rabbit II Trial 7: one trial, five arcs at 0.2 to 5 km, all of one release, not five independent
+          releases.
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          Two models can agree and both be wrong (Warner et al., page 40).
+        source: docs/evidence/hb214/benchmark_table.md
+      - label: Arcs within a factor of two, of the five the statistic uses, HPAC complex, HPAC simple, ALOHA, SCICHEM, SLAB
+        value: 3, 4, 3, 1 and 4 of 5
+        source: docs/evidence/hb209/trial7_intervals.tsv
+      - label: MG, observed over predicted, same order
+        value: 1.73, 1.63, 2.13, 2.88, 1.43
+        source: docs/evidence/hb209/trial7_intervals.tsv
+      - quote: "Table 3: Maximum arc-concentrations from our modeling results – Simple Model (MWG StabE Weather)."
+        source: docs/evidence/hb209/simpson_hpac_trial7.yaml
+      - quote: saturated_m
+        source: docs/evidence/hb199/trial7.yaml
+
+  - id: backup-trial7-timing
+    part: technical
+    title: "Backup: when each arc's peak concentration arrived"
+    dense: true
+    items:
+      - table:
+          header: [Run, 0.5 km, 1 km, 2 km, 5 km, 11 km]
+          rows:
+            - cells: ["Observed, s", "93", "258", "443", "1055", "2052"]
+              source: docs/evidence/hb209/trial7_arrival.tsv
+              accent: true
+            - cells: ["HPAC, s", "162", "274", "473", "1057", "2023"]
+              source: docs/evidence/hb209/trial7_arrival.tsv
+            - cells: ["hazbrief SCICHEM, s", "161", "263", "498", "1062", "2156"]
+              source: docs/evidence/hb209/trial7_arrival.tsv
+            - cells: ["hazbrief SLAB, s", "178", "299", "509.8", "1063", "2040"]
+              source: docs/evidence/hb209/trial7_arrival.tsv
+            - cells: ["HPAC over observed", "1.74", "1.06", "1.07", "1.00", "0.99"]
+              source: docs/evidence/hb209/trial7_arrival.tsv
+            - cells: ["SCICHEM over observed", "1.73", "1.02", "1.12", "1.01", "1.05"]
+              source: docs/evidence/hb209/trial7_arrival.tsv
+            - cells: ["SLAB over observed", "1.91", "1.16", "1.15", "1.01", "0.99"]
+              source: docs/evidence/hb209/trial7_arrival.tsv
+    notes:
+      - quote: no held source states a criterion for it
+        source: docs/submission/EVALUATION.md
+      - quote: hazbrief's arrival ratios are descriptive, with no interval
+        source: docs/evidence/hb192/benchmark_rows.md
+      - quote: >-
+          Jack Rabbit II Trial 7: one trial, five arcs at 0.2 to 5 km, all of one release, not five independent
+          releases.
+        source: docs/evidence/hb214/benchmark_table.md
+      - quote: >-
+          Two models can agree and both be wrong (Warner et al., page 40).
+        source: docs/evidence/hb214/benchmark_table.md

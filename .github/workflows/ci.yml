@@ -1,0 +1,38 @@
+# CI: lint, format check and the test suite on a clean GitHub runner. It runs only when a person starts it
+# (HB-85): the repository's Actions tab, "CI", "Run workflow", or `gh workflow run ci.yml`. No push and no pull
+# request runs it.
+name: CI
+
+on:
+  workflow_dispatch:
+
+# HB-96 (review L3-10): the job token reads the repository and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4.2.0
+        with:
+          # the uv the Dockerfile pins by version and digest (HB-96, review L3-10)
+          version: "0.10.7"
+
+      - name: Install Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format check
+        run: uv run ruff format --check .
+
+      - name: Run tests
+        run: uv run pytest tests/ -v -n auto --maxprocesses 6 --dist loadfile

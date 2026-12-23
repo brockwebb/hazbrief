@@ -1,0 +1,69 @@
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables (keep .env.example, never commit .env)
+.env
+deploy/**/.env
+
+
+# IBM Bob IDE directory (skills and MCP tool definition)
+.bob/
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+/build/
+
+# The pack build's intermediate files (18 MB) are not committed; packs/build/MANIFEST.json records every
+# file's sha256, bytes and row count, and the two reports beside it are committed.
+packs/build/*
+# HB-119: the materials resolver's runtime cache (fetched entries only; the committed seed is packs/*.json).
+packs/cache/
+!packs/build/MANIFEST.json
+!packs/build/UNRESOLVED.md
+!packs/build/REJECTED_RULES.md
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ruff
+.ruff_cache/
+
+# IDE / editor
+.vscode/
+.idea/
+.zed/
+*.swp
+
+
+# ─── hazbrief ─────────────────────────────────────────────────────────────────
+# Run logs are local.
+logs/
+# HB-141: the live page's recorded checks, one JSONL file per serve (orchestrator.yaml web.checks_dir): run output,
+# not source. `--checks FILE` replays one.
+state/checks/
+# HB-207: a live entry form's records (its parse and choice transcripts and the fixture each build writes;
+# orchestrator.yaml entry.transcripts_dir and entry.fixtures_dir) are run output too. A recording kept as a test
+# fixture is copied into fixtures/entry/ and committed.
+state/entry/
+# Source documents are not committed: corpus/sources.yaml names each with its url, and docs/sources/manifest.tsv
+# holds the sha256 of each held copy. No trailing slash, so a symlink of this name is ignored too.
+corpus/raw
+corpus/inbox/
+# macOS Finder metadata
+.DS_Store
+
+# HB-16: the agent evaluation's per-episode traces (34 MB). A run directory's traces_sha256.txt is committed and
+# names every trace by sha256, with the scores and the summary.
+eval/agent_runs/*/claude-*/
+# HB-39 (DN-010 D2): the working evidence store is local; nothing under it is tracked. The committed seed is a
+# store of its own, evidence/seed/ (DN-010 s3.4), so the working store never rewrites a tracked file.
+evidence/store/

@@ -1,0 +1,5 @@
+# The evidence files behind docs/FUTURE_WORK.md's limit on Google traffic. The page is kept by hand.
+known_limits:
+  - heading: "Google traffic draws only on a page served with a key, and the key is refused on localhost"
+    evidence:
+      - docs/evidence/hb210/traffic_on.png
